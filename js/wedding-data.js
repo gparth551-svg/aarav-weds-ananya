@@ -15,30 +15,30 @@ const WEDDING_DATA = {
   // 1. COUPLE & WEDDING OVERVIEW
   // --------------------------------------------------------------------------
   bride: {
-    firstName: "Ananya",
-    fullName: "Ananya Sharma",
+    firstName: "SUNNY",
+    fullName: "SUNNY KOTECHA,
     tagline: "Daughter of Smt. Meera & Shri Rajesh Sharma",
     bio: "A dreamer with a love for classical music, sunlit mornings, and timeless literature. She brings warmth, grace, and laughter into every room she enters.",
     photo: "assets/images/bride.jpg",
   },
 
   groom: {
-    firstName: "Aarav",
-    fullName: "Aarav Malhotra",
+    firstName: "TANVI",
+    fullName: "TANVI KOTECHA",
     tagline: "Son of Smt. Kavita & Shri Vikram Malhotra",
     bio: "An architect by profession and a traveler at heart, who finds beauty in quiet details, heritage courtyards, and shared cups of filter coffee.",
     photo: "assets/images/groom.jpg",
   },
 
   // Order of names displayed across the site ("Bride & Groom" or "Groom & Bride")
-  coupleDisplayTitle: "Aarav & Ananya",
-  hashtag: "#AaravWedsAnanya",
+  coupleDisplayTitle: "SUNNY & TANVI",
+  hashtag: "#SUNNYWedsTANVI",
 
   // Wedding Date & Time for the Live Countdown (YYYY-MM-DDTHH:MM:SS)
   // Example: "2027-02-14T19:00:00+05:30" (Indian Standard Time)
   weddingDateISO: "2027-02-14T19:00:00+05:30",
   weddingDateDisplay: "Sunday, 14 February 2027",
-  weddingCity: "Jaipur, Rajasthan",
+  weddingCity: "RAJKOT, GUJARAT",
 
   // --------------------------------------------------------------------------
   // 2. HERO & INVITATION MESSAGES
