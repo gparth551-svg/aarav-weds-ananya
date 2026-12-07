@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav &amp; Ananya — Wedding Invitation</title>
+  <meta name="description" content="You are warmly invited to celebrate the wedding of Aarav & Ananya. View the ceremony schedule, story, gallery, venue map, and RSVP." />
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aarav &amp; Ananya — Wedding Invitation" />
+  <meta property="og:description" content="Join us in celebrating our wedding on 14 February 2027 in Jaipur." />
+  <meta property="og:image" content="assets/images/hero-couple.jpg" />
+
+  <!-- Google Fonts: Luxury Serif Headings + Clean Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@300;400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="locked-scroll">
+
+  <!-- Floating Floral Particles Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       1. WELCOME SCREEN (Animated Invitation Envelope)
+       ====================================================================== -->
+  <section id="welcome-screen" class="welcome-screen" aria-label="Wedding Invitation Envelope">
+    <div class="welcome-floral-bg" aria-hidden="true"></div>
+
+    <button id="skip-envelope-btn" class="skip-pill" type="button" aria-label="Skip opening animation">
+      Skip opening
+    </button>
+
+    <div class="envelope-stage">
+      <p class="eyebrow welcome-eyebrow" data-bind="welcomeEyebrow">With the blessings of our elders</p>
+
+      <div id="invitation-envelope" class="envelope" role="region" aria-label="Luxury wedding envelope">
+        <div class="envelope-back"></div>
+
+        <!-- Inner Letter Card rising out on open -->
+        <div class="envelope-card">
+          <div class="envelope-card-inner">
+            <span class="monogram-seal-sm">A &amp; A</span>
+            <p class="envelope-card-sub" data-bind="welcomeSubtitle">You are cordially invited to celebrate the wedding of</p>
+            <h1 class="envelope-couple-names" data-bind="coupleDisplayTitle">Aarav &amp; Ananya</h1>
+            <p class="envelope-date" data-bind="weddingDateDisplay">Sunday, 14 February 2027</p>
+          </div>
+        </div>
+
+        <div class="envelope-flap-left"></div>
+        <div class="envelope-flap-right"></div>
+        <div class="envelope-flap-bottom"></div>
+        <div class="envelope-flap-top">
+          <!-- Gold Wax Seal -->
+          <div class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="68" height="68" fill="none">
+              <circle cx="40" cy="40" r="36" fill="url(#goldSeal)" stroke="#F6E3B4" stroke-width="1.5"/>
+              <circle cx="40" cy="40" r="29" stroke="#8C621B" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M40 20C44 28 48 32 40 40C32 32 36 28 40 20Z" fill="#FFF7E2" fill-opacity="0.7"/>
+              <path d="M40 60C44 52 48 48 40 40C32 48 36 52 40 60Z" fill="#FFF7E2" fill-opacity="0.7"/>
+              <path d="M20 40C28 36 32 32 40 40C32 48 28 44 20 40Z" fill="#FFF7E2" fill-opacity="0.7"/>
+              <path d="M60 40C52 36 48 32 40 40C48 48 52 44 60 40Z" fill="#FFF7E2" fill-opacity="0.7"/>
+              <defs>
+                <radialGradient id="goldSeal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(28 24) rotate(50) scale(52)">
+                  <stop stop-color="#F2D78E"/>
+                  <stop offset="0.55" stop-color="#C89E44"/>
+                  <stop offset="1" stop-color="#8F671B"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="welcome-details">
+        <h2 class="welcome-names" data-bind="coupleDisplayTitle">Aarav &amp; Ananya</h2>
+        <p class="welcome-date">
+          <span data-bind="weddingDateDisplay">Sunday, 14 February 2027</span>
+          <span class="dot-sep">&bull;</span>
+          <span data-bind="weddingCity">Jaipur, Rajasthan</span>
+        </p>
+        <button id="open-invitation-btn" class="btn-primary btn-gold-glow" type="button">
+          <span>Open Invitation</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Minimal Navigation (appears after welcome screen) -->
+  <header id="site-header" class="site-header" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand" data-bind="coupleDisplayTitle">Aarav &amp; Ananya</a>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-links" class="nav-links">
+        <a href="#couple">Couple</a>
+        <a href="#story">Our Story</a>
+        <a href="#events">Events</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#venue">Venue</a>
+        <a href="#rsvp" class="nav-rsvp-pill">RSVP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ====================================================================
+         2. HERO SECTION
+         ==================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-wrapper">
+        <img id="hero-bg-img" src="assets/images/hero-couple.jpg" alt="Wedding Couple Portrait" class="hero-bg-img" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <!-- Delicate Gold Arch Frame -->
+      <div class="hero-arch-frame" aria-hidden="true"></div>
+
+      <div class="hero-content reveal-on-scroll">
+        <p class="eyebrow hero-eyebrow">Shubh Vivah &bull; Wedding Invitation</p>
+        <h1 class="hero-title" data-bind="coupleDisplayTitle">Aarav &amp; Ananya</h1>
+        <div class="hero-divider" aria-hidden="true">
+          <span class="line"></span>
+          <svg class="lotus-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C13.8 5.5 15 8.5 15 11.5C15 13.5 13.7 15.2 12 16C10.3 15.2 9 13.5 9 11.5C9 8.5 10.2 5.5 12 2ZM5.5 7.5C8.5 9 10.2 11.2 10.5 13.8C8.3 14.5 6.2 13.6 5.2 11.8C4.5 10.5 4.7 8.9 5.5 7.5ZM18.5 7.5C19.3 8.9 19.5 10.5 18.8 11.8C17.8 13.6 15.7 14.5 13.5 13.8C13.8 11.2 15.5 9 18.5 7.5ZM3 14.5C6.2 14.2 8.7 15.3 10.2 17.2C8.4 18.7 5.8 18.7 4 17.2C3.2 16.5 2.8 15.5 3 14.5ZM21 14.5C21.2 15.5 20.8 16.5 20 17.2C18.2 18.7 15.6 18.7 13.8 17.2C15.3 15.3 17.8 14.2 21 14.5Z"/>
+          </svg>
+          <span class="line"></span>
+        </div>
+        <p class="hero-date" data-bind="weddingDateDisplay">Sunday, 14 February 2027</p>
+        <p class="hero-city" data-bind="weddingCity">Jaipur, Rajasthan</p>
+        <p class="hero-message" data-bind="invitationMessage"></p>
+        <div class="hero-actions">
+          <a href="#events" class="btn-primary">View Celebrations</a>
+          <a href="#rsvp" class="btn-outline-light">RSVP Now</a>
+        </div>
+      </div>
+
+      <a href="#couple" class="scroll-cue" aria-label="Scroll down to couple introduction">
+        <span>Scroll</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ====================================================================
+         3. COUPLE INTRODUCTION
+         ==================================================================== -->
+    <section id="couple" class="section section-ivory floral-toran-top">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">With Joy We Present</p>
+          <h2 class="section-title">The Bride &amp; Groom</h2>
+          <div class="ornament-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="couple-grid">
+          <!-- Groom Card -->
+          <article class="couple-card reveal-on-scroll">
+            <div class="arch-photo-frame">
+              <img id="groom-photo" src="assets/images/groom.jpg" alt="Groom Portrait" loading="lazy" />
+            </div>
+            <div class="couple-info">
+              <p class="couple-role">The Groom</p>
+              <h3 class="couple-name" data-bind="groom.fullName">Aarav Malhotra</h3>
+              <p class="couple-parents" data-bind="groom.tagline">Son of Smt. Kavita &amp; Shri Vikram Malhotra</p>
+              <p class="couple-bio" data-bind="groom.bio"></p>
+            </div>
+          </article>
+
+          <div class="couple-ampersand reveal-on-scroll" aria-hidden="true">
+            <span>&amp;</span>
+          </div>
+
+          <!-- Bride Card -->
+          <article class="couple-card reveal-on-scroll">
+            <div class="arch-photo-frame">
+              <img id="bride-photo" src="assets/images/bride.jpg" alt="Bride Portrait" loading="lazy" />
+            </div>
+            <div class="couple-info">
+              <p class="couple-role">The Bride</p>
+              <h3 class="couple-name" data-bind="bride.fullName">Ananya Sharma</h3>
+              <p class="couple-parents" data-bind="bride.tagline">Daughter of Smt. Meera &amp; Shri Rajesh Sharma</p>
+              <p class="couple-bio" data-bind="bride.bio"></p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Family Blessings Banner -->
+        <div class="family-blessings-card reveal-on-scroll">
+          <p class="eyebrow">With Love From Our Families</p>
+          <p class="blessings-elders">Remembering with love <strong data-bind="family.blessings"></strong></p>
+          <div class="family-names-row">
+            <div>
+              <span class="family-label">Groom's Parents</span>
+              <p data-bind="family.groomParents"></p>
+            </div>
+            <span class="gold-dot" aria-hidden="true"></span>
+            <div>
+              <span class="family-label">Bride's Parents</span>
+              <p data-bind="family.brideParents"></p>
+            </div>
+          </div>
+          <p class="family-children" data-bind="family.childrenNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. OUR STORY
+         ==================================================================== -->
+    <section id="story" class="section section-beige">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">Our Story</p>
+          <h2 class="section-title" data-bind="story.heading">Two Paths, One Journey</h2>
+          <p class="section-subtitle" data-bind="story.intro"></p>
+          <div class="ornament-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+
+        <div id="timeline-container" class="timeline">
+          <!-- Populated dynamically from wedding-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. COUNTDOWN & SAVE THE DATE
+         ==================================================================== -->
+    <section id="countdown" class="section section-plum countdown-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow eyebrow-gold">Mark Your Calendar</p>
+          <h2 class="section-title title-light">Counting Down to Forever</h2>
+          <p class="countdown-date-label" data-bind="weddingDateDisplay">Sunday, 14 February 2027</p>
+        </div>
+
+        <div id="countdown-grid" class="countdown-grid reveal-on-scroll" aria-live="polite">
+          <div class="countdown-box">
+            <span id="cd-days" class="cd-number">00</span>
+            <span class="cd-label">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span id="cd-hours" class="cd-number">00</span>
+            <span class="cd-label">Hours</span>
+          </div>
+          <div class="countdown-box">
+            <span id="cd-minutes" class="cd-number">00</span>
+            <span class="cd-label">Minutes</span>
+          </div>
+          <div class="countdown-box">
+            <span id="cd-seconds" class="cd-number">00</span>
+            <span class="cd-label">Seconds</span>
+          </div>
+        </div>
+        <p id="countdown-status" class="countdown-status"></p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. WEDDING EVENTS
+         ==================================================================== -->
+    <section id="events" class="section section-ivory">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">The Celebrations</p>
+          <h2 class="section-title">Wedding Events</h2>
+          <p class="section-subtitle">Each ceremony holds a special place in our hearts. We would be honoured to have you at every celebration.</p>
+          <div class="ornament-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+
+        <div id="events-grid" class="events-grid">
+          <!-- Populated dynamically from wedding-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. PHOTO GALLERY & LIGHTBOX
+         ==================================================================== -->
+    <section id="gallery" class="section section-beige">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">Captured Moments</p>
+          <h2 class="section-title">Photo Gallery</h2>
+          <p class="section-subtitle">Tap any photograph to view it in full screen.</p>
+          <div class="ornament-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid">
+          <!-- Populated dynamically from wedding-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. VENUE & GOOGLE MAPS
+         ==================================================================== -->
+    <section id="venue" class="section section-ivory">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">The Destination</p>
+          <h2 class="section-title">Wedding Venue</h2>
+          <div class="ornament-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="venue-layout reveal-on-scroll">
+          <div class="venue-card">
+            <div class="venue-photo-wrap">
+              <img id="venue-photo" src="assets/images/venue.jpg" alt="Wedding Venue" loading="lazy" />
+            </div>
+            <div class="venue-details">
+              <h3 class="venue-name" data-bind="venue.name">Suryagarh Heritage Palace</h3>
+              <p class="venue-address">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/>
+                  <circle cx="12" cy="11" r="2.2"/>
+                </svg>
+                <span data-bind="venue.address"></span>
+              </p>
+              <div class="venue-buttons">
+                <a id="venue-directions-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M3 11l19-9-9 19-2-8-8-2z" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Get Directions</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="venue-map-wrap">
+            <iframe
+              id="venue-map-iframe"
+              title="Wedding Venue Google Map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. RSVP (WhatsApp Integration)
+         ==================================================================== -->
+    <section id="rsvp" class="section section-plum">
+      <div class="container">
+        <div class="rsvp-card reveal-on-scroll">
+          <div class="section-header">
+            <p class="eyebrow">Kindly Reply</p>
+            <h2 class="section-title">Will You Join Us?</h2>
+            <p class="section-subtitle">
+              Please confirm your attendance by <strong data-bind="rsvpDeadline">15 January 2027</strong>. Your response opens directly in WhatsApp for instant confirmation.
+            </p>
+          </div>
+
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="rsvp-name">Guest Name <span class="req">*</span></label>
+                <input type="text" id="rsvp-name" name="guestName" placeholder="e.g., Rohan & Priya Kapoor" required />
+              </div>
+
+              <div class="form-group">
+                <label for="rsvp-guests">Number of Guests <span class="req">*</span></label>
+                <select id="rsvp-guests" name="guestCount" required>
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5+">5+ Guests (Family)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="label-text">Attendance Confirmation <span class="req">*</span></span>
+              <div class="attendance-pills" role="radiogroup" aria-label="Attendance confirmation">
+                <label class="pill-option">
+                  <input type="radio" name="attendance" value="Joyfully Accept" checked />
+                  <span>Joyfully Accept</span>
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="attendance" value="Regretfully Decline" />
+                  <span>Regretfully Decline</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-note">Blessings or Note for the Family (Optional)</label>
+              <textarea id="rsvp-note" name="note" rows="3" placeholder="Dietary preferences, arrival details, or warm wishes..."></textarea>
+            </div>
+
+            <p id="rsvp-error" class="form-error" role="alert"></p>
+
+            <button type="submit" class="btn-primary btn-whatsapp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.3.38-.43.51-.14.15-.29.31-.12.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+              </svg>
+              <span>Send RSVP via WhatsApp</span>
+            </button>
+
+            <div id="rsvp-success" class="form-success" hidden>
+              <p>Thank you! Your RSVP message is ready in WhatsApp.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. FINAL THANK YOU & SHARE SECTION
+         ==================================================================== -->
+    <section id="thank-you" class="section section-final">
+      <div class="container reveal-on-scroll">
+        <p class="eyebrow eyebrow-gold" data-bind="hashtag">#AaravWedsAnanya</p>
+        <h2 class="final-title" data-bind="thankYouHeading">With Love &amp; Gratitude</h2>
+        <p class="final-message" data-bind="thankYouMessage"></p>
+
+        <div class="final-couple-block">
+          <h3 class="final-names" data-bind="coupleDisplayTitle">Aarav &amp; Ananya</h3>
+          <p class="final-date" data-bind="weddingDateDisplay">Sunday, 14 February 2027</p>
+        </div>
+
+        <button id="share-whatsapp-btn" type="button" class="btn-outline-gold">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/>
+          </svg>
+          <span>Share Invitation on WhatsApp</span>
+        </button>
+
+        <footer class="site-footer">
+          <p>Crafted with love for <span data-bind="coupleDisplayTitle">Aarav &amp; Ananya</span></p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       LIGHTBOX MODAL
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">&#10094;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next image">&#10095;</button>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING MUSIC TOGGLE BUTTON
+       ====================================================================== -->
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Play background wedding music" aria-pressed="false" title="Toggle wedding music">
+    <svg class="icon-music-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <span class="music-waves" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+  </button>
+
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <script src="js/wedding-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
